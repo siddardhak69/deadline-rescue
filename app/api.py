@@ -7,6 +7,12 @@ from uuid import uuid4
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 
+if __package__:
+    from .submit import deadline_status, load_deadline
+else:
+    from submit import deadline_status, load_deadline
+
+
 app = FastAPI(
     title="Deadline Rescue API",
     version="1.0.0"
@@ -51,6 +57,12 @@ def submit_file(
     if len(content) > MAX_SIZE:
         raise HTTPException(413, "File exceeds 25 MB")
 
+    try:
+        due = load_deadline()
+    except ValueError as error:
+        raise HTTPException(500, "Invalid server deadline configuration") from error
+
+    submitted_at = datetime.now(timezone.utc)
     receipt_id = str(uuid4())
     file_hash = hashlib.sha256(content).hexdigest()
 
@@ -89,7 +101,9 @@ def submit_file(
         "file_name": filename,
         "file_size_bytes": len(content),
         "file_hash": file_hash,
-        "submitted_at": datetime.now(timezone.utc).isoformat(),
+        "submitted_at": submitted_at.isoformat(),
+        "deadline": due.isoformat() if due else None,
+        "deadline_status": deadline_status(submitted_at, due),
         "status": "SUBMITTED",
         "backup_status": "VERIFIED"
     }
