@@ -1,174 +1,51 @@
 # Deadline Rescue
 
-A Python-based submission recovery project designed to help verify student assignments after system failures, data loss, or backup restoration.
+A local assignment recovery portal built with Python, FastAPI, PostgreSQL and Docker Compose. Upload a document, see its deadline classification, then download a verified copy if the original disappears.
 
-## Problem Statement
+## Try the portal on macOS
 
-When an academic submission portal crashes, students may lose their submitted assignments. Restoring a backup can leave some submissions missing or modified.
-
-Deadline Rescue aims to identify these issues using submission receipts, timestamps, and file integrity verification.
-
-## Current Features
-
-- Unique submission receipt generation
-- SHA-256 file hashing
-- UTC submission timestamps
-- Student ID tracking
-- JSON-based receipt storage
-
-## Technology Stack
-
-- Python 3.11
-- JSON
-- Hashlib
-- UUID
-- Git and GitHub
-
-## How to Run
-
-Clone the repository.
+Install Docker with Compose and run these commands from the repository root in one terminal. Use a fresh local demo with synthetic files. The generated credentials last for this shell session. Keep the database password in a password manager to reopen an existing volume.
 
 ```bash
-git clone https://github.com/siddardhak69/deadline-rescue.git
-cd deadline-rescue
-python3 app/main.py
+export DR_DB_PASSWORD=$(openssl rand -hex 24)
+export DR_STUDENT=$(openssl rand -hex 16)
+export DR_ADMIN=$(openssl rand -hex 16)
+export DEADLINE_RESCUE_DUE=2099-01-01T00:00:00Z
+docker compose up --build -d
+echo "$DR_STUDENT"
 ```
 
-The current prototype uses README.md as a sample submission and saves generated receipts in `data/receipts.json`.
+Open [the portal](http://127.0.0.1:8765) and sign in as `student` with the displayed password. Use a private browser window for `admin` with the value of `DR_ADMIN`. Keep passwords off screen during demos. The example deadline is for testing. Use a timezone-aware timestamp for an actual exercise.
 
-## Development Roadmap
+1. Upload a small TXT, PDF, DOC or DOCX file (maximum 25 MiB). Check the timestamp and status.
+2. Choose **Recover** and compare the download with the source. The portal logs verified downloads and blocks missing or altered backups.
+3. Inspect recent activity as admin. Stop the stack with `docker compose down`. Named volumes persist.
 
-- [x] Submission receipt generation
-- [x] File hash generation
-- [x] Local receipt storage
-- [x] File integrity verification
-- [x] Missing submission detection
-- [x] Deadline validation
-- [x] Automated backup and recovery
-- [ ] REST API using FastAPI
-- [ ] AWS S3 integration
-- [ ] Web dashboard
-- [ ] Docker deployment
-- [ ] Automated testing with GitHub Actions
+## Architecture
 
-## Project Status
+```mermaid
+flowchart TD
+  Browser[Local browser] --> API[FastAPI account checks]
+  API --> DB[(PostgreSQL receipts and activity)]
+  API --> Files[Original and backup copies]
+  Files --> Verify[SHA-256 comparison]
+  DB --> Verify
+  Verify -->|Match| Download[Download]
+  Verify -->|Mismatch| Block[Block recovery]
+```
 
-Under active development.
+Each upload gets a unique ID. The portal checks both saved copies against the uploaded bytes. Recovery looks up the owner and stored digest before reading the backup. The admin can review all records. Other accounts see only their own. Times use UTC and equality counts as on time.
+
+## Verification
+
+[Local tests](https://github.com/siddardhak69/deadline-rescue/actions/workflows/local-tests.yml) run 20 tests and check dashboard syntax. [Portal integration](https://github.com/siddardhak69/deadline-rescue/actions/workflows/portal.yml) runs a disposable Compose stack, checks account isolation and recovery, and exercises the UI with synthetic assignments. Download the portal-demo artifact from a successful run for screenshots and a short walkthrough.
+
+## Limits
+
+This is a loopback-only prototype with HTTP Basic authentication and fixed demo accounts. Both copies share one host. A compromised host or database can invalidate the integrity check. The activity history is not tamper-proof. There is no independent timestamp authority, malware scanner, or off-site disaster recovery. Use synthetic files only.
+
+The [original CLI](docs/legacy.md), FastAPI sample and Streamlit dashboard use separate local JSON receipts. They do not share portal accounts or data. The Compose demo does not call AWS. Older S3 examples require separate configuration and may incur charges.
 
 ## Author
 
-Siddardha Kattepogu
-
-M.S. in Computer Science  
-Texas Tech University
-
-## Getting Started
-
-### Requirements
-
-- Python 3.11 or later
-- Git
-- macOS for the current file selection interface
-
-### Installation
-
-```bash
-git clone https://github.com/siddardhak69/deadline-rescue.git
-cd deadline-rescue
-```
-
-### Run the Application
-
-```bash
-python3 app/main.py
-```
-
-## Menu Options
-
-| Option | Function |
-|--------|----------|
-| 1 | View Sample Receipts |
-| 2 | Generate Sample Receipt |
-| 3 | Exit |
-| 4 | View Private Submission Receipts |
-| 5 | Submit New File |
-
-## Private submission deadlines
-
-Set one deadline for all submissions in a local session. Replace the example
-with the assignment's ISO 8601 date, time and UTC offset (or Z for UTC).
-
-```bash
-DEADLINE_RESCUE_DUE="2026-12-20T23:59:00-06:00" python3 app/main.py
-```
-
-Option 5 records the local computer's time in UTC after reading the file,
-before saving and verifying copies. Submissions at or before the exact
-deadline are ON_TIME. Later files are still saved and marked LATE.
-Without the variable, the status is NOT_SET. Invalid or timezone-free
-values stop submission before any files are written. Option 4 shows
-the saved result. Older receipts remain readable.
-
-The clock and deadline are locally controlled. These receipts cannot
-independently prove submission time to an instructor.
-
-Run tests with `python3 -m unittest discover -s tests`.
-
-## Supported File Formats
-
-- PDF
-- DOC
-- DOCX
-- TXT
-
-Maximum file size is 25 MB.
-
-## File Integrity Verification
-
-Verify submitted files and their backups against
-the SHA-256 hashes stored in their receipts.
-
-```bash
-python3 app/verify_private.py
-```
-
-Possible verification results include:
-
-- VERIFIED
-- MODIFIED
-- MISSING
-
-## File Recovery
-
-Restore a verified backup into a separate recovery
-directory while preserving the original submission.
-
-```bash
-python3 app/recover_private.py
-```
-
-Existing recovered files are protected against
-accidental overwriting.
-
-## Privacy and Data Storage
-
-The following directories are excluded from Git
-through .gitignore.
-
-- submissions/
-- private_data/
-- backups/
-- recovered/
-
-Private submissions and receipts are stored locally.
-The current implementation uses local storage.
-Cloud storage integration is planned.
-
-## Upcoming Features
-
-- [ ] Automated unit testing
-- [ ] FastAPI REST API
-- [ ] AWS S3 integration
-- [ ] User authentication
-- [ ] Docker deployment
-- [ ] CI/CD pipeline
+Siddardha Kattepogu · Texas Tech University

@@ -8,7 +8,7 @@ with sync_playwright() as p:
  t=c.new_page()
  t.set_default_timeout(12000)
  t.goto('http://127.0.0.1:8765')
- t.wait_for_selector('text=student / Local workspace')
+ t.wait_for_selector('text=demo / Local workspace')
  def snap(i):
   t.screenshot(path=f'shot{i}.png')
  snap(0)
