@@ -41,10 +41,10 @@ The current prototype uses README.md as a sample submission and saves generated 
 - [x] Submission receipt generation
 - [x] File hash generation
 - [x] Local receipt storage
-- [ ] File integrity verification
-- [ ] Missing submission detection
-- [ ] Deadline validation
-- [ ] Automated backup and recovery
+- [x] File integrity verification
+- [x] Missing submission detection
+- [x] Deadline validation
+- [x] Automated backup and recovery
 - [ ] REST API using FastAPI
 - [ ] AWS S3 integration
 - [ ] Web dashboard
