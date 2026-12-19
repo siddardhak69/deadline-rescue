@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DR_DB_PASSWORD:?Set DR_DB_PASSWORD}
+      POSTGRES_DB: rescue
+    volumes:
+      - metadata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rescue"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  portal:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:${DR_DB_PASSWORD}@db/rescue
+      DR_STUDENT: ${DR_STUDENT:?Set DR_STUDENT}
+      DR_ADMIN: ${DR_ADMIN:?Set DR_ADMIN}
+      DR_REVIEWER: ${DR_REVIEWER:-}
+      DEADLINE_RESCUE_DUE: ${DEADLINE_RESCUE_DUE:-2099-01-01T00:00:00Z}
+    volumes:
+      - copies:/data
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  metadata:
+  copies:

@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deadline Rescue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#142941;font:16px system-ui}header{background:#102941;color:white;padding:22px 6%;font-size:21px;font-weight:700}header span{float:right;color:#8fe4d5;font-size:16px}main{width:88%;margin:40px auto}h1{letter-spacing:-1.5px;font-size:36px;margin:0}h2{font-size:19px;margin:28px 0 14px}button{background:#096c63;color:white;border:0;padding:12px 18px;border-radius:8px;font:bold 14px system-ui;cursor:pointer}#upload{float:right}section{display:flex;gap:16px;margin-top:24px;flex-wrap:wrap}article,div{background:white;border:1px solid #dce3e9;border-radius:13px;overflow:auto}article{flex:1;padding:18px 24px;color:#486175;min-width:130px}b{display:block;font-size:34px;color:#103b4a}table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap}td,th{padding:14px 18px;border-bottom:1px solid #eef0f2}th{font-size:13px;color:#53697c;background:#fafcfd}td:first-child{font-weight:600}td button{padding:7px 13px;background:#def5ee;color:#086257}p{color:#466175}small{font:14px monospace;color:#486175}
+</style>
+<header>Deadline Rescue <span id="who"></span></header><main>
+<button id="upload">+ Upload assignment</button><input hidden type="file" id="pick" accept=".txt,.pdf,.doc,.docx">
+<h1>Submission overview</h1><p id="message" role="status">Local storage · All times in UTC</p>
+<section><article>Submissions<b id="total"></b></article><article>On time<b id="ontime"></b></article><article>Late<b id="late"></b></article></section>
+<h2>Assignments</h2><div><table><thead><tr><th>File</th><th>Owner</th><th>Submitted (UTC)</th><th>Deadline status</th><th>Backup</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Recent activity</h2><div><table><tbody id="events"></tbody></table></div></main>
+<script>
+const el=id=>document.getElementById(id), msg=t=>el('message').textContent=t
+async function post(url,body){
+ const r=await fetch(url,{method:'POST',headers:{'X-Rescue':'1'},body})
+ if(!r.ok)throw Error((await r.json()).detail)
+ return r
+}
+function line(id,values){const tr=el(id).insertRow();for(const v of values)tr.insertCell().textContent=v;return tr}
+const date=t=>t.slice(0,16).replace('T',' ')
+async function refresh(){
+ const {actor,rows,events}=await (await fetch('/records')).json()
+ el('who').textContent=actor+'  /  Local workspace'
+ el('total').textContent=rows.length
+ el('ontime').textContent=rows.filter(r=>r[4]=='ON_TIME').length
+ el('late').textContent=rows.filter(r=>r[4]=='LATE').length
+ el('rows').replaceChildren();el('events').replaceChildren()
+ for(const [id,owner,name,time,state] of rows){
+ const b=document.createElement('button');b.textContent='Recover'
+ line('rows',[name,owner,date(time),state.replace('_',' ')]).insertCell().append(b)
+ b.onclick=async()=>{try{const r=await post('/recover/'+id);const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg('Backup verified. Download started.')}catch(e){msg(e.message)}await refresh()}
+ }
+ for(const [t,a,v,k] of events)line('events',[date(t),a,v,k.slice(0,10)])
+}
+el('upload').onclick=()=>el('pick').click()
+el('pick').onchange=async e=>{const f=e.target.files[0];if(!f)return;const form=new FormData();form.append('file',f);try{await post('/upload',form);msg('Saved and verified both copies.');await refresh()}catch(err){msg(err.message)}e.target.value=''}
+refresh()
+</script></html>
