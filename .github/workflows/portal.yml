@@ -17,7 +17,17 @@ jobs:
           export DR_STUDENT=$(openssl rand -hex 24)
           export DR_ADMIN=$(openssl rand -hex 24)
           export DR_REVIEWER=$(openssl rand -hex 24)
+          export DR_DEMO=$(openssl rand -hex 24)
           trap 'docker compose down -v' EXIT
           python3 -m pip install httpx
           docker compose up --build -d
           python3 portal/check.py
+          python3 -m pip install playwright imageio-ffmpeg
+          python3 portal/demo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portal-demo
+          path: |
+            shot*.png
+            Deadline_Rescue.mp4
+          retention-days: 7

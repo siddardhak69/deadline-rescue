@@ -37,7 +37,7 @@ def database():
 
 
 def user(creds: HTTPBasicCredentials = Depends(auth)):
-    for role in ("student", "reviewer", "admin"):
+    for role in ("student", "reviewer", "demo", "admin"):
         password = os.getenv("DR_" + role.upper())
         if password and creds.username == role and secrets.compare_digest(password.encode(), creds.password.encode()):
             return role
