@@ -4,8 +4,11 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from submit import submit_file
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
+PRIVATE_DIR = BASE_DIR / "private_data"
 RECEIPTS_FILE = DATA_DIR / "receipts.json"
 
 
@@ -32,7 +35,6 @@ def load_receipts():
 
 def save_receipts(receipts):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-
     temp_file = RECEIPTS_FILE.with_suffix(".tmp")
     temp_file.write_text(
         json.dumps(receipts, indent=4),
@@ -77,9 +79,7 @@ def create_receipt():
     print("Receipt ID:", receipt["receipt_id"])
 
 
-def view_receipts():
-    receipts = load_receipts()
-
+def display_receipts(receipts):
     if not receipts:
         print("No receipts available")
         return
@@ -87,23 +87,68 @@ def view_receipts():
     print("\nTotal Receipts:", len(receipts))
 
     for number, receipt in enumerate(receipts, start=1):
-        print("\n" + "=" * 50)
+        print("\n" + "=" * 55)
         print("Receipt Number:", number)
-        print("Receipt ID:", receipt["receipt_id"])
-        print("Student ID:", receipt["student_id"])
-        print("File Name:", receipt["file_name"])
-        print("File Hash:", receipt["file_hash"])
-        print("Submitted At:", receipt["submitted_at"])
-        print("Status:", receipt["status"])
-        print("=" * 50)
+        print("Receipt ID:", receipt.get("receipt_id"))
+        print("Student ID:", receipt.get("student_id"))
+        print("File Name:", receipt.get("file_name"))
+        print("File Hash:", receipt.get("file_hash"))
+        print("Submitted At:", receipt.get("submitted_at"))
+        print("Status:", receipt.get("status"))
+
+        if "file_size_bytes" in receipt:
+            print("File Size:", receipt["file_size_bytes"], "bytes")
+
+        if "backup_status" in receipt:
+            print("Backup Status:", receipt["backup_status"])
+
+        print("=" * 55)
+
+
+def view_receipts():
+    display_receipts(load_receipts())
+
+
+def load_private_receipts():
+    receipts = []
+
+    if not PRIVATE_DIR.exists():
+        return receipts
+
+    for file_path in PRIVATE_DIR.glob("*.json"):
+        try:
+            receipt = json.loads(
+                file_path.read_text(encoding="utf-8")
+            )
+
+            if isinstance(receipt, dict) and "receipt_id" in receipt:
+                receipts.append(receipt)
+
+        except (OSError, ValueError):
+            print("Unable to read:", file_path.name)
+
+    receipts.sort(
+        key=lambda item: str(item.get("submitted_at", "")),
+        reverse=True
+    )
+
+    return receipts
+
+
+def view_private_receipts():
+    print("\n===== PRIVATE SUBMISSION RECEIPTS =====")
+    display_receipts(load_private_receipts())
 
 
 def main():
     while True:
-        print("\n===== DEADLINE RESCUE =====")
-        print("1. View All Receipts")
+        print("\n========== DEADLINE RESCUE ==========")
+        print("1. View Sample Receipts")
         print("2. Generate Sample Receipt")
         print("3. Exit")
+        print("4. View Private Submission Receipts")
+        print("5. Submit New File")
+        print("=====================================")
 
         choice = input("Enter your choice: ").strip()
 
@@ -115,6 +160,10 @@ def main():
             elif choice == "3":
                 print("Exiting Deadline Rescue")
                 break
+            elif choice == "4":
+                view_private_receipts()
+            elif choice == "5":
+                submit_file()
             else:
                 print("Invalid choice. Try again.")
         except (OSError, ValueError, KeyError) as error:
