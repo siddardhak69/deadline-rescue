@@ -225,3 +225,9 @@ backups/
 recovered/
 submissions/
 private_data/
+.venv/
+*.pyc
+.env.*
+.aws/
+data/
+.DS_Store
