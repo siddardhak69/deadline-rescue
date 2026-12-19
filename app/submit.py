@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import subprocess
 import uuid
 from datetime import datetime, timezone
@@ -35,7 +36,27 @@ def select_file():
     return Path(result.stdout.rstrip("\n"))
 
 
+def load_deadline():
+    value = os.getenv("DEADLINE_RESCUE_DUE")
+    if value is None:
+        return None
+    try:
+        due = datetime.fromisoformat(value.strip())
+        if due.tzinfo is not None:
+            return due.astimezone(timezone.utc)
+    except (ValueError, OverflowError):
+        pass
+    raise ValueError("Set DEADLINE_RESCUE_DUE with a timezone, e.g. 2026-12-20T23:59:00-06:00")
+
+
+def deadline_status(submitted_at, due):
+    if due is None:
+        return "NOT_SET"
+    return "ON_TIME" if submitted_at <= due else "LATE"
+
+
 def submit_file():
+    due = load_deadline()
     print("\n===== DEADLINE RESCUE =====")
     print("Student Submission System")
 
@@ -69,6 +90,7 @@ def submit_file():
         print("Empty files are not allowed")
         return
 
+    submitted_at = datetime.now(timezone.utc)
     receipt_id = str(uuid.uuid4())
     file_hash = calculate_hash(content)
 
@@ -99,7 +121,9 @@ def submit_file():
         "file_name": source.name,
         "file_size_bytes": len(content),
         "file_hash": file_hash,
-        "submitted_at": datetime.now(timezone.utc).isoformat(),
+        "submitted_at": submitted_at.isoformat(),
+        "deadline": due.isoformat() if due else None,
+        "deadline_status": deadline_status(submitted_at, due),
         "status": "SUBMITTED",
         "backup_status": "VERIFIED"
     }
@@ -116,6 +140,9 @@ def submit_file():
     print("File Size:", len(content), "bytes")
     print("SHA-256:", file_hash)
     print("Submitted At:", receipt["submitted_at"])
+    if due:
+        print("Deadline (UTC):", receipt["deadline"])
+    print("Deadline Status:", receipt["deadline_status"])
     print("Status: SUBMITTED")
     print("Backup Status: VERIFIED")
 
@@ -123,5 +150,5 @@ def submit_file():
 if __name__ == "__main__":
     try:
         submit_file()
-    except OSError as error:
+    except (OSError, ValueError) as error:
         print("Error:", error)

@@ -96,6 +96,11 @@ def display_receipts(receipts):
         print("Submitted At:", receipt.get("submitted_at"))
         print("Status:", receipt.get("status"))
 
+        if receipt.get("deadline"):
+            print("Deadline (UTC):", receipt["deadline"])
+        if "deadline_status" in receipt:
+            print("Deadline Status:", receipt["deadline_status"])
+
         if "file_size_bytes" in receipt:
             print("File Size:", receipt["file_size_bytes"], "bytes")
 

@@ -93,6 +93,27 @@ python3 app/main.py
 | 4 | View Private Submission Receipts |
 | 5 | Submit New File |
 
+## Private submission deadlines
+
+Set one deadline for all submissions in a local session. Replace the example
+with the assignment's ISO 8601 date, time and UTC offset (or Z for UTC).
+
+```bash
+DEADLINE_RESCUE_DUE="2026-12-20T23:59:00-06:00" python3 app/main.py
+```
+
+Option 5 records the local computer's time in UTC after reading the file,
+before saving and verifying copies. Submissions at or before the exact
+deadline are ON_TIME. Later files are still saved and marked LATE.
+Without the variable, the status is NOT_SET. Invalid or timezone-free
+values stop submission before any files are written. Option 4 shows
+the saved result. Older receipts remain readable.
+
+The clock and deadline are locally controlled. These receipts cannot
+independently prove submission time to an instructor.
+
+Run tests with `python3 -m unittest discover -s tests`.
+
 ## Supported File Formats
 
 - PDF
@@ -145,7 +166,6 @@ Cloud storage integration is planned.
 
 ## Upcoming Features
 
-- [ ] Deadline validation for private submissions
 - [ ] Automated unit testing
 - [ ] FastAPI REST API
 - [ ] AWS S3 integration
