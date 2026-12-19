@@ -67,7 +67,22 @@ def submit_file(
 
         if saved_hash != file_hash:
             raise HTTPException(500, "Verification failed")
+        storage = getattr(app.state, "storage", None)
 
+    if storage is not None:
+        key = f"submissions/{receipt_id}/{filename}"
+
+        try:
+            verified = storage.upload(key, content)
+        except Exception as error:
+            raise HTTPException(
+                502, "Cloud backup failed"
+            ) from error
+
+        if not verified:
+            raise HTTPException(
+                502, "Cloud verification failed"
+            )
     receipt = {
         "receipt_id": receipt_id,
         "student_id": student_id,
