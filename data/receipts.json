@@ -1,0 +1,10 @@
+[
+    {
+        "receipt_id": "9ecd07cd-380e-42a9-9f5f-3d99b00ab0d9",
+        "student_id": "STU001",
+        "file_name": "README.md",
+        "file_hash": "a58ff55ae799df7f592ee7c826b2aa096868d6e2ffdec2a97ed816f76e08b00e",
+        "submitted_at": "2026-12-19T00:30:35.971985+00:00",
+        "status": "Recorded"
+    }
+]
