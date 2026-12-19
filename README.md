@@ -61,3 +61,94 @@ Siddardha Kattepogu
 
 M.S. in Computer Science  
 Texas Tech University
+
+## Getting Started
+
+### Requirements
+
+- Python 3.11 or later
+- Git
+- macOS for the current file selection interface
+
+### Installation
+
+```bash
+git clone https://github.com/siddardhak69/deadline-rescue.git
+cd deadline-rescue
+```
+
+### Run the Application
+
+```bash
+python3 app/main.py
+```
+
+## Menu Options
+
+| Option | Function |
+|--------|----------|
+| 1 | View Sample Receipts |
+| 2 | Generate Sample Receipt |
+| 3 | Exit |
+| 4 | View Private Submission Receipts |
+| 5 | Submit New File |
+
+## Supported File Formats
+
+- PDF
+- DOC
+- DOCX
+- TXT
+
+Maximum file size is 25 MB.
+
+## File Integrity Verification
+
+Verify submitted files and their backups against
+the SHA-256 hashes stored in their receipts.
+
+```bash
+python3 app/verify_private.py
+```
+
+Possible verification results include:
+
+- VERIFIED
+- MODIFIED
+- MISSING
+
+## File Recovery
+
+Restore a verified backup into a separate recovery
+directory while preserving the original submission.
+
+```bash
+python3 app/recover_private.py
+```
+
+Existing recovered files are protected against
+accidental overwriting.
+
+## Privacy and Data Storage
+
+The following directories are excluded from Git
+through .gitignore.
+
+- submissions/
+- private_data/
+- backups/
+- recovered/
+
+Private submissions and receipts are stored locally.
+The current implementation uses local storage.
+Cloud storage integration is planned.
+
+## Upcoming Features
+
+- [ ] Deadline validation for private submissions
+- [ ] Automated unit testing
+- [ ] FastAPI REST API
+- [ ] AWS S3 integration
+- [ ] User authentication
+- [ ] Docker deployment
+- [ ] CI/CD pipeline
