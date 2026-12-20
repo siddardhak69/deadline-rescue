@@ -1,9 +1,8 @@
-import boto3
+from cloud_backup import connect
 from pathlib import Path
 from uuid import uuid4
 
-s3 = boto3.client("s3", region_name="us-east-2")
-bucket = "deadline-rescue-siddardha-2026"
+s3, bucket = connect()
 
 def recover(key):
     folder = Path(__file__).resolve().parent.parent / "recovered"

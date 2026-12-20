@@ -11,7 +11,7 @@ for _ in range(45):
     try:
         if requests.get(base + "/records", timeout=2).status_code == 401:
             break
-    except httpx.ConnectError:
+    except (httpx.ConnectError, httpx.ReadError, httpx.TimeoutException):
         pass
     time.sleep(1)
 else:
