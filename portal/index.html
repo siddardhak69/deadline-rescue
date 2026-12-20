@@ -117,6 +117,94 @@ tbody tr:hover{background:#f8f7ff}
 .still .art{--rx:0deg!important;--ry:0deg!important}
 @media(max-width:850px){.art{transform:translateY(-50%) perspective(700px) rotateY(var(--ry,0deg)) scale(.89)}.hero{padding:30px}}
 @media(max-width:680px){.art{right:-79px;top:46%;transform:translateY(-50%) perspective(600px) rotateY(var(--ry,0deg)) scale(.52)}.hero{padding:24px 17px}.hero p{max-width:59%;font-size:13px}h1{font-size:clamp(28px,8vw,44px)}#who,.avatar{display:none}.account{max-width:none}.brand{font-size:16px}#motion{padding:7px 10px}.hero:before{opacity:.45}}
+
+.hero{background:radial-gradient(ellipse at var(--mx,76%) var(--my,45%),#5940b8,transparent 49%),radial-gradient(circle at 78% 53%,#195c96,transparent 38%),#10112b}
+h1{font-weight:790;letter-spacing:-.07em;line-height:1.02}
+h1 span{background-image:linear-gradient(105deg,#85f6ff,#bfb6ff,#ffbdeb,#a8fffd);background-size:230% 100%;animation:shine 7s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;color:#cbd8ff;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:'';width:7px;height:7px;border-radius:50%;background:#79ffde;box-shadow:0 0 13px #5aeac9}
+.stat{--accent:#524bde;--soft:#edecff;position:relative;text-align:left;border-radius:20px;overflow:hidden;border:1px solid #dee2ef;transition:.22s;gap:14px;padding:20px 22px}
+.stat:nth-child(2){--accent:#057b63;--soft:#e0faf0}
+.stat:nth-child(3){--accent:#b54c19;--soft:#fff0df}
+.stat[aria-pressed=true]{border-color:var(--accent);background:linear-gradient(115deg,white 20%,var(--soft));box-shadow:0 6px 18px #2e277612}
+.stat[aria-pressed=true]:after{content:"";position:absolute;height:4px;background:var(--accent);left:12%;right:12%;bottom:0;border-radius:6px 6px 0 0}
+.stat b{font-size:34px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ring{margin-left:auto;width:55px;height:55px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--accent) var(--ratio),var(--soft) 0)}
+.ring span{display:grid;place-items:center;background:white;color:var(--accent);width:44px;height:44px;border-radius:50%;font-size:12px;font-weight:700}
+h2{font-size:21px;letter-spacing:-.8px}
+#count{display:inline-block;vertical-align:middle;padding:3px 9px;background:#edecff;color:#5144c8;border-radius:14px;font-size:12px;letter-spacing:0}
+#rows tr{animation:rise .32s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}}
+td:first-child{color:#263257}
+td button{border:1px solid #dedfff;background:#f6f6ff}
+td button:hover{background:#4944cc;color:white}
+.heading{background:linear-gradient(110deg,#fff,#f9faff)}
+@media(max-width:900px){.ring{display:none}.stat{padding:16px 12px}}
+@media(max-width:680px){.stat{display:block;text-align:center;padding:13px 3px}.stat b{font-size:26px}.eyebrow{font-size:9px}.hero p{margin:14px 0}.art{top:49%}}
+@media(prefers-reduced-motion:reduce){h1 span,#rows tr{animation:none}}
+
+#stage{position:fixed;inset:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;padding:0;border:0;overflow:hidden;background:radial-gradient(ellipse at center,#292361eb,#090c2edb);color:white}
+#stage[open]{display:grid;place-items:center}
+#stage::backdrop{background:#080e3255;backdrop-filter:blur(9px)}
+#party{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#party i{display:block;position:absolute;will-change:transform,opacity;line-height:1}
+#cheer{position:relative;width:min(91vw,1000px);text-align:center;isolation:isolate}
+#cheer:before{content:"";position:absolute;inset:-12vh -5vw;z-index:-1;background:radial-gradient(ellipse,#171739fa 16%,#171739cf 42%,transparent 71%);pointer-events:none}
+#praise{font-size:clamp(32px,min(8vw,12vh),108px);letter-spacing:-.06em;line-height:1.04;color:white;text-wrap:balance;text-shadow:0 4px 28px #101038;margin:2.5vh auto}
+#theme{font-weight:700;color:#b2ffed;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(11px,1.2vw,17px)}
+#cheer p{color:#f0f2ff;font-size:clamp(16px,2vw,24px)}
+#cheer button{display:inline-flex;margin:3vh 4px 0;padding:12px 20px;border-radius:30px;color:#252452;font-size:15px}
+#cheer #closeFX{background:#151739b3;color:white;border-color:#ffffff80}
+#seal{width:clamp(45px,10vmin,100px);aspect-ratio:1;display:grid;place-items:center;margin:0 auto 2vh;border-radius:50%;background:linear-gradient(130deg,#cbfff5,#56f1ca);box-shadow:0 0 55px #60fdd866;color:#113b44;font-size:clamp(25px,6vmin,64px);font-weight:bold}
+@media(max-height:450px){#seal{display:none}#praise{font-size:9vh}}
+
+#stage{overflow-y:auto;overscroll-behavior:contain;padding:14px;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
+#stage[open]{display:flex;align-items:flex-start}
+#cheer{margin:auto}
+#party{position:fixed}
+#cheer button,#motion,td button{min-height:44px;justify-content:center}
+@media(max-width:900px){
+ input,select{font-size:16px;min-height:44px}
+ .heading,.tools,.panel,.stat{min-width:0}
+ .tools{flex-wrap:wrap}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat{overflow-wrap:anywhere}
+ .hero h1{max-width:62%}
+ .hero p{max-width:58%}
+ .art{pointer-events:none}
+}
+@media(max-width:680px){
+ .art{right:0;width:35%;top:46%;transform:translateY(-50%) perspective(600px) rotateY(var(--ry,0deg)) scale(.49)}
+ .hero{padding:22px 16px}
+ .hero h1{font-size:clamp(25px,7.8vw,43px);max-width:68%}
+ .hero p{max-width:62%}
+ .brand{letter-spacing:-.6px}
+ #upload{width:100%;justify-content:center}
+ tr{grid-template-columns:minmax(0,1fr) auto}
+ td{overflow-wrap:anywhere;min-width:0}
+ td:nth-child(3){font-size:12px}
+ .tools input{flex:1 1 132px;width:100%}
+ .tools select{flex:1 1 118px}
+ .tools>*{max-width:100%}
+ .stat{hyphens:auto}
+ .activity{padding:14px}
+ #praise{font-size:clamp(30px,10vw,52px)}
+}
+@media(max-width:390px){
+ .tools>*{flex-basis:100%!important;width:100%}
+ .art{transform:translateY(-50%) scale(.39);top:42%}
+ .brand{font-size:15px}
+ .stat{font-size:11px}
+ .heading{padding:14px}
+ .hero p{max-width:64%}
+}
+@media(max-height:450px){
+ #cheer #praise{font-size:clamp(22px,8vh,38px);margin:7px auto}
+ #cheer button{margin-top:10px}
+ #seal{display:none}
+}
+@media(pointer:coarse){button:hover,.stat:hover{transform:none}}
 </style>
 </head>
 <body><canvas aria-hidden="true"></canvas>
@@ -128,23 +216,27 @@ tbody tr:hover{background:#f8f7ff}
 <symbol id="history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7m8-10v5l3 2"/></symbol>
 </defs></svg>
 <header><nav><div class="brand"><span class="logo"><svg aria-hidden="true"><use href="#history"/></svg></span>Deadline Rescue</div><div class="account"><button id="motion">Motion on</button><span class="avatar" aria-hidden="true" id="initial"></span><span id="who"></span></div></nav></header>
-<main>
+<dialog id="stage" aria-labelledby="praise">
+<div id="party" aria-hidden="true"></div>
+<div id="cheer"><span id="seal" aria-hidden="true">✓</span><span id="theme"></span>
+<strong id="praise" aria-live="polite"></strong><p>Upload complete · Both copies verified</p>
+<button id="closeFX" autofocus>Done</button></div></dialog><main>
 <section class="hero">
 <div class="art" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="folder"><div class="back"></div><div class="sheet"></div><div class="sheet second"></div><div class="front"></div><div class="badge"><svg><use href="#check"/></svg></div></div></div>
-<h1>Work saved.<br><span>Stress off.</span></h1>
-<p>Track submissions and recover verified copies of your assignments.</p>
+<div class="eyebrow">ASSIGNMENT WORKSPACE</div><h1>Work saved.<br><span>Stress off.</span></h1>
+<p>Check what arrived on time. Recover a verified copy whenever you need it.</p>
 <button id="upload"><svg aria-hidden="true"><use href="#up"/></svg>Upload assignment</button>
 <input hidden type="file" id="pick" accept=".txt,.pdf,.doc,.docx">
 </section>
 <div id="message" role="status"></div>
 <section class="stats" aria-label="Submission overview">
-<div class="stat"><span class="icon"><svg aria-hidden="true"><use href="#doc"/></svg></span><div>Submissions<b id="total">–</b></div></div>
-<div class="stat"><span class="icon green"><svg aria-hidden="true"><use href="#check"/></svg></span><div>On time<b id="ontime">–</b></div></div>
-<div class="stat"><span class="icon orange"><svg aria-hidden="true"><use href="#clock"/></svg></span><div>Late<b id="late">–</b></div></div>
+<button class="stat" id="card0" aria-controls="files" type="button"><span class="icon"><svg aria-hidden="true"><use href="#doc"/></svg></span><span>Submissions<b id="total">–</b></span><span aria-hidden="true" class="ring" id="ring0"><span id="pct0"></span></span></button>
+<button class="stat" id="card1" aria-controls="files" type="button"><span class="icon green"><svg aria-hidden="true"><use href="#check"/></svg></span><span>On time<b id="ontime">–</b></span><span aria-hidden="true" class="ring" id="ring1"><span id="pct1"></span></span></button>
+<button class="stat" id="card2" aria-controls="files" type="button"><span class="icon orange"><svg aria-hidden="true"><use href="#clock"/></svg></span><span>Late<b id="late">–</b></span><span aria-hidden="true" class="ring" id="ring2"><span id="pct2"></span></span></button>
 </section>
 <div class="layout">
 <section class="panel" id="files">
-<div class="heading"><h2>Assignments</h2><div class="tools"><input type="search" id="search" placeholder="Search files" aria-label="Search files"><select id="filter" aria-label="Deadline status"><option value="">All statuses</option><option value="ON_TIME">On time</option><option value="LATE">Late</option></select></div></div>
+<div class="heading"><h2>Assignments <span id="count"></span></h2><div class="tools"><input type="search" id="search" placeholder="Search files" aria-label="Search files"><select id="filter" aria-label="Deadline status"><option value="">All statuses</option><option value="ON_TIME">On time</option><option value="LATE">Late</option></select></div></div>
 <div id="drop" class="empty" role="button" tabindex="0" hidden><span class="icon"><svg aria-hidden="true"><use href="#up"/></svg></span><strong>Drop your first assignment here</strong>or click to browse · PDF, DOC, DOCX or TXT up to 25 MB</div>
 <div id="none" class="empty" hidden><strong>No matching assignments</strong>Try a different filename or status.</div>
 <div class="scroll"><table id="list" hidden><thead><tr><th>File</th><th>Owner</th><th>Submitted (UTC)</th><th>Status</th><th>Backup</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -175,6 +267,16 @@ const date=t=>t.slice(0,16).replace('T',' ')
 function render(){
  const term=el('search').value.trim().toLowerCase(), filter=el('filter').value
  const visible=records.filter(r=>r[2].toLowerCase().includes(term)&&(!filter||r[4]===filter))
+ el('count').textContent=visible.length
+ for(const [i,key] of ['','ON_TIME','LATE'].entries()){
+  const card=el('card'+i)
+  const n=key?records.filter(r=>r[4]===key).length:records.length
+  const percent=records.length?Math.round(n*100/records.length):0
+  el('ring'+i).style.setProperty('--ratio',percent+'%')
+  el('pct'+i).textContent=percent+'%'
+  card.setAttribute('aria-pressed',String(filter===key))
+  card.onclick=()=>{el('filter').value=key;el('search').value='';render()}
+ }
  el('drop').hidden=!!records.length
  el('none').hidden=!records.length||!!visible.length
  el('list').hidden=!visible.length
@@ -229,6 +331,77 @@ async function refresh(){
   }
  }catch{msg('Could not refresh assignments. Reload the page to retry.',true)}
 }
+const cheers=[
+ ['You did it!','Confetti','▰'],
+ ['One more win!','Starlight','★'],
+ ['Your hard work paid off!','Fireworks','✦'],
+ ['Take a breath. You earned it.','Bubbles','○'],
+ ['Look at you go!','Meteor shower','☄'],
+ ['That’s a wrap!','Ribbons','〰'],
+ ['Keep that momentum!','Ripple','◯'],
+ ['You showed up. That counts.','Hearts','♥'],
+ ['Small steps, big progress!','Bloom','✿'],
+ ['Nice work. Time to recharge!','Northern lights','✧']
+]
+let queue=[],lastCheer=-1,timeout
+function nextCheer(){
+ if(!queue.length){
+  queue=cheers.map((_,i)=>i)
+  for(let i=9;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+  if(lastCheer<0){const j=queue.indexOf(0);[queue[j],queue[9]]=[queue[9],queue[j]]}
+  if(queue[9]===lastCheer)[queue[9],queue[0]]=[queue[0],queue[9]]
+ }
+ return lastCheer=queue.pop()
+}
+
+function dismiss(){
+ clearTimeout(timeout)
+ el('party').replaceChildren()
+ el('stage').close()
+}
+el('closeFX').onclick=dismiss
+el('stage').oncancel=dismiss
+
+function celebrate(){
+ if(typeof el('stage').showModal!=='function')return
+ const k=nextCheer(),[title,theme,symbol]=cheers[k]
+ const layer=el('party'),card=el('cheer'),stage=el('stage')
+ layer.replaceChildren()
+ el('praise').textContent=title
+ el('theme').textContent=theme+' · '+(10-queue.length)+'/10'
+ if(!stage.open)stage.showModal()
+ clearTimeout(timeout)
+ timeout=setTimeout(dismiss,5000)
+ if(document.body.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches||!card.animate)return
+ card.animate([{opacity:0,transform:'scale(.72)'},{opacity:1,transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:550,easing:'ease-out'})
+ const colors=['#7affe0','#ffe266','#ff85ce','#bb9aff','#67eaff','#ff966e','#fff']
+ const W=innerWidth,H=innerHeight,M=Math.max(W,H),rand=Math.random
+ const total=[180,130,210,80,90,115,15,100,110,20][k]
+ for(let i=0;i<total;i++){
+  const p=document.createElement('i'),r=rand(),a=i*2.39996,c=colors[i%7],f=i/total
+  let x=50,y=50,dx=0,dy=0,bend=0,lift=0,spin=360,delay=rand()*1050,duration=2900+rand()*950,size=(.57+r)*Math.min(70,Math.max(34,W*.043)),scale=1,alpha=1
+  p.textContent=symbol
+  p.style.cssText='color:'+c+';font:normal '+size+'px/1 Arial;text-shadow:0 0 16px '+c+'99'
+  switch(k){
+   case 0:x=f*110-5;y=-10+rand()*35;dx=(r-.5)*W*.25;dy=H*1.3;bend=80*Math.sin(a);spin=850;delay=rand()*720;p.style.fontSize=size*.73+'px';break
+   case 1:dx=Math.cos(a)*W*(.55+r*.28);dy=Math.sin(a)*H*(.55+r*.28);spin=180;scale=1.6;delay=f*1600;duration=2450;break
+   case 2:{
+    const j=i%7;x=[18,79,48,13,87,30,70][j];y=[24,72,13,68,21,86,42][j]
+    dx=Math.cos(a)*W*(.14+r*.18);dy=Math.sin(a)*H*(.19+r*.21)+H*.13
+    lift=H*.11;delay=j*370;duration=1920;spin=95;break}
+   case 3:x=f*100;y=110-rand()*30;dy=-H*1.35;bend=65*Math.sin(a);p.textContent='';p.style.cssText+=';border:3px solid '+c+';border-radius:50%;width:1.65em;height:1.65em;box-shadow:inset 8px 8px 15px #ffffff55,0 0 20px '+c+'55';break
+   case 4:x=f*185;y=-10;dx=-W*.85;dy=H*1.3;spin=0;delay=rand()*2400;duration=1700;p.textContent='✦';p.style.background='linear-gradient(45deg,transparent 40%,'+c+'55 50%,transparent 60%)';break
+   case 5:x=i%2?0:100;y=85;dx=(i%2?1:-1)*W*(.55+r*.7);dy=H*.25;lift=H*(.63+rand()*.6);spin=570;break
+   case 6:p.textContent='';p.style.cssText+=';width:22vmax;height:22vmax;border-radius:50%;border:7px solid '+c+';box-shadow:0 0 30px '+c+'99';scale=6;delay=i*190;duration=2100;spin=0;break
+   case 7:x=f*100;y=112-rand()*32;dy=-H*1.3;bend=80*Math.cos(a);spin=20;p.style.color=['#ff76bd','#fff','#ff998a'][i%3];break
+   case 8:x=f*110-5;y=-8+r*26;dy=H*1.2;bend=Math.sin(a)*110;spin=485;scale=1.25;break
+   case 9:x=f*120-10;y=50;dx=W*.27*Math.cos(a);dy=H*.2*Math.sin(a);spin=40;alpha=.64;delay=rand()*560;duration=4150;p.textContent='';p.style.cssText+=';width:25vw;height:140vh;border-radius:48%;background:linear-gradient(transparent,'+c+',transparent);filter:blur(32px)';break
+  }
+  p.style.left=x+'%';p.style.top=y+'%';layer.append(p)
+  const pose=(t,z)=>'translate(-50%,-50%) translate('+(dx*t+bend*Math.sin(t*Math.PI))+'px,'+(dy*t-4*lift*t*(1-t))+'px) rotate('+spin*t+'deg) scale('+z+')'
+  p.animate([0,.12,.5,.84,1].map(t=>({offset:t,transform:pose(t,k===6 ? .1+scale*t : k===1 ? .15+scale*t : scale),opacity:t===0||t===1?0:alpha})),{delay,duration,fill:'both'})
+ }
+}
 async function upload(file){
  if(!file||el('upload').disabled)return
  const form=new FormData()
@@ -240,6 +413,7 @@ async function upload(file){
   await post('/upload',form)
   el('search').value=el('filter').value=''
   msg('Saved and verified both copies.')
+  try{celebrate()}catch(error){console.warn('Animation unavailable',error)}
   await refresh()
  }catch(err){msg(err.message,true)}
  finally{el('upload').disabled=false}
@@ -304,7 +478,7 @@ refresh()
   else {ctx.clearRect(0,0,w,h);points=[]}
  }
  function move(e){
-  if(!active)return
+  if(!active||e.pointerType==="touch")return
   x=e.clientX;y=e.clientY
   if(!points.length)points=Array.from({length:24},()=>({x,y}))
   energy=1
