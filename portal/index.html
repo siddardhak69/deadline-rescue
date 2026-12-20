@@ -1,15 +1,149 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deadline Rescue</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deadline Rescue</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#142941;font:16px system-ui}header{background:#102941;color:white;padding:22px 6%;font-size:21px;font-weight:700}header span{float:right;color:#8fe4d5;font-size:16px}main{width:88%;margin:40px auto}h1{letter-spacing:-1.5px;font-size:36px;margin:0}h2{font-size:19px;margin:28px 0 14px}button{background:#096c63;color:white;border:0;padding:12px 18px;border-radius:8px;font:bold 14px system-ui;cursor:pointer}#upload{float:right}section{display:flex;gap:16px;margin-top:24px;flex-wrap:wrap}article,div{background:white;border:1px solid #dce3e9;border-radius:13px;overflow:auto}article{flex:1;padding:18px 24px;color:#486175;min-width:130px}b{display:block;font-size:34px;color:#103b4a}table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap}td,th{padding:14px 18px;border-bottom:1px solid #eef0f2}th{font-size:13px;color:#53697c;background:#fafcfd}td:first-child{font-weight:600}td button{padding:7px 13px;background:#def5ee;color:#086257}p{color:#466175}small{font:14px monospace;color:#486175}
+*{box-sizing:border-box}
+:root{--ink:#17223d;--muted:#596982;--edge:#e2e7f1;--blue:#4149db}
+body{margin:0;background:#f4f6fc;color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:white;border-bottom:1px solid var(--edge)}
+nav,main{width:min(1170px,92%);margin:auto}
+nav,.brand,.account,.heading,.tools,.stat,button,.activity{display:flex;align-items:center;gap:12px}
+nav,.heading{justify-content:space-between}
+nav{height:74px}
+.brand{font-size:21px;font-weight:760;letter-spacing:-.8px}
+.logo,.avatar,.icon,.badge{display:grid;place-items:center;flex:none}
+.logo{background:linear-gradient(135deg,#686aff,#3135bc);border-radius:12px;width:39px;height:39px;color:white}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.logo svg{width:26px;height:26px}
+.account{color:var(--muted);font-size:14px}
+.avatar{background:#ecebff;color:#4944c3;border-radius:50%;height:34px;width:34px;font-weight:bold}
+main{padding:30px 0}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:38px 42px;color:white;background:radial-gradient(ellipse at 81% 75%,#656aff 0,transparent 39%),linear-gradient(115deg,#141d4b,#293594 60%,#4941bf)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(#ffffff45 1px,transparent 1.4px) 0 0/21px 21px;mask-image:linear-gradient(90deg,transparent 35%,black)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,3.6vw,48px);line-height:1.14;letter-spacing:-.045em}
+.hero p{margin:12px 0 24px;color:#e1e6ff;font-size:16px;max-width:56%}
+button,select,input{font:inherit;border-radius:10px;border:1px solid var(--edge);background:white;color:inherit;padding:10px 14px;min-width:0}
+button,select{cursor:pointer}
+button{font-weight:650;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 16px #19216e24}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.65;cursor:wait}
+:focus-visible{outline:3px solid #15b8e2;outline-offset:3px}
+#upload{color:#242873;border:0;padding:13px 19px;box-shadow:0 6px 22px #080f492b}
+.art{position:absolute;right:2%;top:50%;width:37%;height:244px;transform:translateY(-50%);perspective:800px;pointer-events:none;z-index:-1}
+.orbit{position:absolute;inset:21% 1%;border:1px solid #ffffff47;border-radius:50%;transform:rotate(-17deg)}
+.orbit:before,.orbit:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#b6faff;left:14%;top:12%;box-shadow:0 0 18px 4px #7cedff99}
+.orbit:after{left:85%;top:84%;background:#ffeaaa}
+.orbit+ .orbit{transform:rotate(19deg) scale(.9);opacity:.55}
+.folder{position:absolute;left:50%;top:51%;width:162px;height:113px;margin:-55px -81px;transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-21deg) rotateZ(-9deg);animation:float 5s ease-in-out infinite}
+.back,.front,.sheet{position:absolute;inset:0;border-radius:14px}
+.back,.back:before{background:#ffa736;box-shadow:inset 0 2px 1px #ffdc8a}
+.back:before{content:"";position:absolute;top:-13px;left:0;width:74px;height:24px;border-radius:12px 15px 0 0}
+.sheet{inset:-28px 14px 12px;background:#dfe3ff;transform:translateZ(9px) rotate(-7deg)}
+.sheet.second{background:linear-gradient(white,#ced3ff);transform:translateZ(18px) rotate(8deg);animation:file 6s ease-in-out infinite;box-shadow:0 2px 9px #35338240}
+.second:after{content:"";position:absolute;top:16px;left:16px;height:6px;width:54%;border-radius:5px;background:#aaaefa;box-shadow:0 12px #d2d7ff}
+.front{top:17px;transform:translateZ(28px) rotateX(-13deg);transform-origin:bottom;background:linear-gradient(145deg,#fff1a7,#ffc34a 64%,#ff9a27);box-shadow:inset 0 3px 3px #ffffd9,0 5px #ed8d20,0 19px 27px #11155966}
+.badge{position:absolute;right:-18px;bottom:-13px;width:57px;height:57px;border-radius:50%;background:linear-gradient(135deg,#abffea,#29dabd);color:#075c61;transform:translateZ(51px);box-shadow:inset 1px 2px 3px white,0 4px #0cb8af,0 9px 16px #13105455}
+.badge svg{width:32px;height:32px;stroke-width:3}
+@keyframes float{50%{translate:0 -9px;rotate:0 1 0 12deg}}
+@keyframes file{0%,65%,100%{translate:0 0}80%{translate:0 -21px}}
+.stats,.layout{display:grid;gap:18px;margin-top:22px}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stat,.panel{background:white;border:1px solid var(--edge);border-radius:18px;box-shadow:0 4px 14px #29366c04}
+.stat{padding:20px 24px;gap:16px;font-size:14px;color:var(--muted);font-weight:550}
+.icon{width:48px;height:48px;border-radius:15px;background:#eeefff;color:var(--blue)}
+.icon svg{width:24px;height:24px}
+.green,.good{background:#ddf9ef;color:#08735b}
+.orange,.bad{background:#fff0e4;color:#a54c16}
+b{display:block;font-size:30px;line-height:1.18;color:var(--ink)}
+.layout{grid-template-columns:minmax(0,2.2fr) minmax(275px,1fr);align-items:start}
+.panel{min-width:0;overflow:hidden}
+.heading{padding:22px 23px;flex-wrap:wrap;border-bottom:1px solid var(--edge);min-height:83px}
+h2{font-size:20px;letter-spacing:-.6px}
+.tools{gap:8px;max-width:100%;font-size:14px}
+input{width:175px}
+small,footer,.empty{color:var(--muted);font-size:13px}
+.empty{text-align:center;padding:40px 16px;min-height:208px}
+.empty .icon{margin:0 auto 14px}
+strong{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+#drop{cursor:pointer;transition:background .2s}
+#drop:hover,.drag{background:#f0f2ff;outline:2px dashed #888bf2;outline-offset:-7px}
+[hidden]{display:none!important}
+.scroll{overflow:auto}
+table{border-collapse:collapse;text-align:left;font-size:13px;width:100%}
+td,th{padding:14px 12px;border-bottom:1px solid var(--edge)}
+th{font-weight:550;color:var(--muted);background:#f9faff}
+td:first-child{font-weight:600;overflow-wrap:anywhere;min-width:105px}
+td button{background:#eff0ff;color:#383dbd;padding:7px 11px;border:0}
+.pill{display:inline-block;padding:4px 9px;border-radius:30px;white-space:nowrap;font-weight:600;font-size:12px}
+.activity{padding:16px 20px;border-bottom:1px solid var(--edge)}
+.activity strong{font-size:14px}
+.activity .icon{width:36px;height:36px;border-radius:50%}
+.activity svg{width:18px}
+footer{padding:18px 2px}
+#message:not(:empty){padding:14px 18px;border-radius:12px;margin-top:16px;font-weight:550}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.stat{padding:16px}.art{right:3%}}
+@media(max-width:680px){
+nav{height:62px}.brand{font-size:17px;gap:7px}.logo{width:32px;height:32px}.account{font-size:12px;gap:6px}.avatar{display:none}
+main{padding:16px 0}.hero{padding:24px 19px}.hero p{font-size:14px;max-width:67%;margin:10px 0 20px}.art{width:270px;right:-79px;top:57%;transform:translateY(-50%) scale(.48)}
+h1{font-size:clamp(22px,6.6vw,32px)}#upload{font-size:14px;padding:11px 14px}
+.stats,.layout{gap:9px;margin-top:12px}.stat{display:block;padding:12px 8px;font-size:12px;text-align:center}.stat .icon{width:32px;height:32px;margin:0 auto 7px;border-radius:10px}.stat svg{width:19px}b{font-size:24px}
+.heading{padding:16px;min-height:auto}.tools{width:100%}input{flex:1;width:90px}select{padding:9px 6px}
+thead{display:none}tr{padding:15px;display:grid;grid-template-columns:1fr auto;gap:7px;border-bottom:1px solid var(--edge)}td{padding:0;border:0;align-self:center}td:first-child{grid-column:1/-1;font-size:15px}td:nth-child(2){grid-column:1}td:nth-child(3){grid-column:1;color:var(--muted)}td:nth-child(4){grid-area:2/2}td:last-child{grid-area:3/2}
+}
+@media(max-width:390px){.account{max-width:95px}.art{right:-90px;top:54%;transform:translateY(-50%) scale(.39)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
-<header>Deadline Rescue <span id="who"></span></header><main>
-<button id="upload">+ Upload assignment</button><input hidden type="file" id="pick" accept=".txt,.pdf,.doc,.docx">
-<h1>Submission overview</h1><p id="message" role="status">Local storage · All times in UTC</p>
-<section><article>Submissions<b id="total"></b></article><article>On time<b id="ontime"></b></article><article>Late<b id="late"></b></article></section>
-<h2>Assignments</h2><div><table><thead><tr><th>File</th><th>Owner</th><th>Submitted (UTC)</th><th>Deadline status</th><th>Backup</th></tr></thead><tbody id="rows"></tbody></table></div>
-<h2>Recent activity</h2><div><table><tbody id="events"></tbody></table></div></main>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7m8-10v5l3 2"/></symbol>
+</defs></svg>
+<header><nav><div class="brand"><span class="logo"><svg aria-hidden="true"><use href="#history"/></svg></span>Deadline Rescue</div><div class="account"><span class="avatar" aria-hidden="true" id="initial"></span><span id="who"></span></div></nav></header>
+<main>
+<section class="hero">
+<div class="art" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="folder"><div class="back"></div><div class="sheet"></div><div class="sheet second"></div><div class="front"></div><div class="badge"><svg><use href="#check"/></svg></div></div></div>
+<h1>Assignment dashboard</h1>
+<p>Track deadlines and recover a verified copy of your work.</p>
+<button id="upload"><svg aria-hidden="true"><use href="#up"/></svg>Upload assignment</button>
+<input hidden type="file" id="pick" accept=".txt,.pdf,.doc,.docx">
+</section>
+<div id="message" role="status"></div>
+<section class="stats" aria-label="Submission overview">
+<div class="stat"><span class="icon"><svg aria-hidden="true"><use href="#doc"/></svg></span><div>Submissions<b id="total">–</b></div></div>
+<div class="stat"><span class="icon green"><svg aria-hidden="true"><use href="#check"/></svg></span><div>On time<b id="ontime">–</b></div></div>
+<div class="stat"><span class="icon orange"><svg aria-hidden="true"><use href="#clock"/></svg></span><div>Late<b id="late">–</b></div></div>
+</section>
+<div class="layout">
+<section class="panel" id="files">
+<div class="heading"><h2>Assignments</h2><div class="tools"><input type="search" id="search" placeholder="Search files" aria-label="Search files"><select id="filter" aria-label="Deadline status"><option value="">All statuses</option><option value="ON_TIME">On time</option><option value="LATE">Late</option></select></div></div>
+<div id="drop" class="empty" role="button" tabindex="0" hidden><span class="icon"><svg aria-hidden="true"><use href="#up"/></svg></span><strong>Drop your first assignment here</strong>or click to browse · PDF, DOC, DOCX or TXT up to 25 MB</div>
+<div id="none" class="empty" hidden><strong>No matching assignments</strong>Try a different filename or status.</div>
+<div class="scroll"><table id="list" hidden><thead><tr><th>File</th><th>Owner</th><th>Submitted (UTC)</th><th>Status</th><th>Backup</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="panel"><div class="heading"><h2>Recent activity</h2><small>UTC</small></div>
+<div id="quiet" class="empty" hidden><span class="icon"><svg aria-hidden="true"><use href="#history"/></svg></span><strong>No activity yet</strong>Uploads and recoveries will appear here.</div>
+<div id="events"></div></section>
+</div>
+<footer>Demo workspace · Temporary storage · Use sample files only. All times are in UTC.</footer>
+</main>
 <script>
-const el=id=>document.getElementById(id), msg=t=>el('message').textContent=t
+const el=id=>document.getElementById(id)
+let records=[]
+function msg(text,error=false){
+ el('message').className=error?'bad':'good'
+ el('message').textContent=text
+ if(!error && text) document.querySelector('.badge').animate?.(
+   matchMedia('(prefers-reduced-motion: reduce)').matches?[]:[{scale:1},{scale:1.3},{scale:1}],450)
+}
 async function post(url,body){
  const r=await fetch(url,{method:'POST',headers:{'X-Rescue':'1'},body})
  if(!r.ok)throw Error((await r.json()).detail)
@@ -17,21 +151,93 @@ async function post(url,body){
 }
 function line(id,values){const tr=el(id).insertRow();for(const v of values)tr.insertCell().textContent=v;return tr}
 const date=t=>t.slice(0,16).replace('T',' ')
-async function refresh(){
- const {actor,rows,events}=await (await fetch('/records')).json()
- el('who').textContent=actor+'  /  Local workspace'
- el('total').textContent=rows.length
- el('ontime').textContent=rows.filter(r=>r[4]=='ON_TIME').length
- el('late').textContent=rows.filter(r=>r[4]=='LATE').length
- el('rows').replaceChildren();el('events').replaceChildren()
- for(const [id,owner,name,time,state] of rows){
- const b=document.createElement('button');b.textContent='Recover'
- line('rows',[name,owner,date(time),state.replace('_',' ')]).insertCell().append(b)
- b.onclick=async()=>{try{const r=await post('/recover/'+id);const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg('Backup verified. Download started.')}catch(e){msg(e.message)}await refresh()}
+
+function render(){
+ const term=el('search').value.trim().toLowerCase(), filter=el('filter').value
+ const visible=records.filter(r=>r[2].toLowerCase().includes(term)&&(!filter||r[4]===filter))
+ el('drop').hidden=!!records.length
+ el('none').hidden=!records.length||!!visible.length
+ el('list').hidden=!visible.length
+ el('rows').replaceChildren()
+ for(const [id,owner,name,time,state] of visible){
+  const row=line('rows',[name,owner,date(time)])
+  const tag=document.createElement('span')
+  tag.className='pill '+(state==='ON_TIME'?'good':state==='LATE'?'bad':'')
+  tag.textContent=state==='ON_TIME'?'On time':state==='LATE'?'Late':state.replaceAll('_',' ')
+  row.insertCell().append(tag)
+  const b=document.createElement('button')
+  b.textContent='Recover'
+  row.insertCell().append(b)
+  b.onclick=async()=>{
+   b.disabled=true
+   try{
+    const r=await post('/recover/'+id)
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(await r.blob())
+    a.download=name
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+    msg('Backup verified. Download started.')
+   }catch(e){msg(e.message,true)}
+   finally{b.disabled=false}
+   await refresh()
+  }
  }
- for(const [t,a,v,k] of events)line('events',[date(t),a,v,k.slice(0,10)])
+}
+async function refresh(){
+ try{
+  const response=await fetch('/records')
+  if(!response.ok)throw Error()
+  const {actor,rows,events}=await response.json()
+  records=rows
+  el('who').textContent=actor+' / Local workspace'
+  el('initial').textContent=actor[0].toUpperCase()
+  el('total').textContent=rows.length
+  el('ontime').textContent=rows.filter(r=>r[4]==='ON_TIME').length
+  el('late').textContent=rows.filter(r=>r[4]==='LATE').length
+  render()
+  el('events').replaceChildren()
+  el('quiet').hidden=!!events.length
+  for(const [t,a,v,k] of events){
+   const entry=document.createElement('div')
+   entry.className='activity'
+   entry.innerHTML='<span class="icon"><svg aria-hidden="true"><use href="#history"/></svg></span><div><strong></strong><small></small></div>'
+   entry.querySelector('strong').textContent=v
+   entry.querySelector('small').textContent=a+' · '+date(t)
+   entry.title='Record '+k.slice(0,10)
+   el('events').append(entry)
+  }
+ }catch{msg('Could not refresh assignments. Reload the page to retry.',true)}
+}
+async function upload(file){
+ if(!file||el('upload').disabled)return
+ const form=new FormData()
+ form.append('file',file)
+ el('upload').disabled=true
+ el('message').textContent='Uploading and verifying…'
+ el('message').className=''
+ try{
+  await post('/upload',form)
+  el('search').value=el('filter').value=''
+  msg('Saved and verified both copies.')
+  await refresh()
+ }catch(err){msg(err.message,true)}
+ finally{el('upload').disabled=false}
 }
 el('upload').onclick=()=>el('pick').click()
-el('pick').onchange=async e=>{const f=e.target.files[0];if(!f)return;const form=new FormData();form.append('file',f);try{await post('/upload',form);msg('Saved and verified both copies.');await refresh()}catch(err){msg(err.message)}e.target.value=''}
+el('pick').onchange=e=>{upload(e.target.files[0]);e.target.value=''}
+el('drop').onclick=()=>el('upload').click()
+el('drop').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el('drop').click()}}
+el('files').ondragover=e=>{e.preventDefault();el('files').classList.add('drag')}
+el('files').ondragleave=()=>el('files').classList.remove('drag')
+el('files').ondrop=e=>{
+ e.preventDefault()
+ el('files').classList.remove('drag')
+ if(e.dataTransfer.files.length!==1)return msg('Choose one file at a time.',true)
+ upload(e.dataTransfer.files[0])
+}
+el('search').oninput=el('filter').onchange=render
 refresh()
-</script></html>
+</script>
+</body>
+</html>
