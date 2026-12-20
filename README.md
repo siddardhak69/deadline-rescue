@@ -46,6 +46,17 @@ This is a loopback-only prototype with HTTP Basic authentication and fixed demo 
 
 The [original CLI](docs/legacy.md), FastAPI sample and Streamlit dashboard use separate local JSON receipts. They do not share portal accounts or data. The Compose demo does not call AWS. Older S3 examples require separate configuration and may incur charges.
 
+## Cloud dashboard and automatic backups on macOS
+
+Use a dedicated private S3 bucket with versioning enabled and an existing AWS profile. The dashboard lists versions across the bucket. The profile needs ListBucket, ListBucketVersions, GetBucketVersioning, GetObject, GetObjectVersion and PutObject. The default region is us-east-2. Set AWS_REGION if yours differs. Requests and stored versions can incur charges.
+
+From a fresh checkout, run `bash "Start Cloud.command"` or open the launcher in Finder. It uses a project virtual environment and installs missing dependencies. Enter the bucket name or set DEADLINE_RESCUE_BUCKET in your shell. Never paste credentials into the project.
+
+- Press Enter for dashboard only. Choose y to also upload existing and changed files in submissions/AutoBackup every 30 seconds. Stop any previous cloud watcher first. The offline watcher also uses this directory. Review its contents before opting in.
+- Use a synthetic text file to test. Look for Backup successful, change the file, then refresh the dashboard. Select its earlier version under Recover File and compare the restored copy in recovered/ with the original. A startup message alone does not confirm an upload.
+- Automatic scans ignore nested directories, symlinks and names starting with a dot or tilde. Files above 32 MiB are rejected. Deleting a local file does not delete its backups. Ctrl+C stops the launcher. Check the terminal for AWS errors.
+- For a single scan with the bucket variable set, run `.venv/bin/python app/cloud_backup.py --once`. Run the simulated tests with `.venv/bin/python -m pip install 'moto[s3]>=5,<6'` and `.venv/bin/python app/test_cloud_backup.py`. The separate app/automation_test.py script writes to real S3.
+
 ## Author
 
 Siddardha Kattepogu · Texas Tech University

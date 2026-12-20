@@ -1,5 +1,5 @@
 import streamlit as st
-import boto3
+from cloud_backup import connect, require_versions, upload as save_version
 from pathlib import Path
 from uuid import uuid4
 
@@ -9,8 +9,11 @@ st.set_page_config(
     layout="wide"
 )
 
-s3 = boto3.client("s3", region_name="us-east-2")
-bucket = "deadline-rescue-siddardha-2026"
+try:
+    s3, bucket = connect()
+except ValueError as error:
+    st.warning(str(error))
+    st.stop()
 folder = Path(__file__).resolve().parent.parent / "recovered"
 folder.mkdir(exist_ok=True)
 
@@ -49,11 +52,8 @@ with upload:
         st.info(f"File size: {file.size:,} bytes")
         if st.button("Backup to AWS", type="primary"):
             try:
-                s3.put_object(
-                    Bucket=bucket,
-                    Key=f"submissions/{Path(file.name).name}",
-                    Body=file.getvalue()
-                )
+                require_versions(s3, bucket)
+                save_version(s3, bucket, f"submissions/{Path(file.name).name}", file.getvalue())
                 st.session_state["message"] = "Backup successful"
                 st.rerun()
             except Exception as error:
@@ -121,7 +121,7 @@ with history:
 
 st.sidebar.title("Deadline Rescue")
 st.sidebar.success("AWS S3 Connected")
-st.sidebar.write("Region: US East (Ohio)")
+st.sidebar.write(f"Region: {s3.meta.region_name}")
 st.sidebar.write("Storage: Amazon S3")
 if st.sidebar.button("Refresh Dashboard"):
     st.rerun()
