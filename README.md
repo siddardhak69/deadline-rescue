@@ -1,6 +1,16 @@
 # Deadline Rescue
 
-A local assignment recovery portal built with Python, FastAPI, PostgreSQL and Docker Compose. Upload a document, see its deadline classification, then download a verified copy if the original disappears.
+Upload an assignment, check whether it arrived on time, and recover a verified copy if you lose the original.
+
+**[Open the Render demo](https://deadline-rescue-34vv.onrender.com/)** · Sign-in required. The service may take a moment to wake up. Use sample files only. Storage on this demo is temporary and files can disappear after a restart or redeploy. To try it without hosted credentials, follow the local setup below.
+
+## Walkthrough
+
+1. **Upload** a sample document. The responsive dashboard shows a full-screen celebration after a successful upload. Use **Motion** to turn effects off.
+2. **Find** a file by name or select **Submissions**, **On time**, or **Late**. Deadline classification requires a configured due date.
+3. **Recover** the file. FastAPI compares the backup's SHA-256 digest with the upload record before allowing a download.
+
+The Render portal and the optional macOS S3 backup tool are separate. Uploading to the portal does not create an S3 backup.
 
 ## Try the portal on macOS
 
@@ -25,8 +35,8 @@ Open [the portal](http://127.0.0.1:8765) and sign in as `student` with the displ
 
 ```mermaid
 flowchart TD
-  Browser[Local browser] --> API[FastAPI account checks]
-  API --> DB[(PostgreSQL receipts and activity)]
+  Browser[Web browser] --> API[FastAPI account checks]
+  API --> DB[(Receipts and activity)]
   API --> Files[Original and backup copies]
   Files --> Verify[SHA-256 comparison]
   DB --> Verify
@@ -42,7 +52,7 @@ Each upload gets a unique ID. The portal checks both saved copies against the up
 
 ## Limits
 
-This is a loopback-only prototype with HTTP Basic authentication and fixed demo accounts. Both copies share one host. A compromised host or database can invalidate the integrity check. The activity history is not tamper-proof. There is no independent timestamp authority, malware scanner, or off-site disaster recovery. Use synthetic files only.
+The local Docker Compose setup uses PostgreSQL and binds to loopback. The hosted demo runs on Render. Both use HTTP Basic authentication and fixed demo accounts. Both copies share one host. A compromised host or database can invalidate the integrity check. The activity history is not tamper-proof. There is no independent timestamp authority, malware scanner, or off-site disaster recovery. Use synthetic files only.
 
 The [original CLI](docs/legacy.md), FastAPI sample and Streamlit dashboard use separate local JSON receipts. They do not share portal accounts or data. The Compose demo does not call AWS. Older S3 examples require separate configuration and may incur charges.
 
